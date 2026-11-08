@@ -1,6 +1,9 @@
-# Field Notes
+# Jackson's Travel Log
 
 Jackson's travel journal: https://jacksonwatkins30.github.io/travel-journal
+
+## Pages
+Nav order: Overview (`index.html`) · The Trail (`trail.html`) · States Visited (`states.html`) · New York City (`nyc.html`) · Gallery (`gallery.html`). The Overview is the hero plus four boxes, each linking to a page: Trips Logged → Trail, States Visited All-Time → States, Currently Living In… → NYC, Next Up → the next trip on the Trail. Link to a trip with `trail.html?trip=<id>`. Footer on every page: "Not all who wander are lost."
 
 ## Adding or updating a trip
 Edit `data/trips.json`. Each trip:

@@ -78,8 +78,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <body>
 <header class="top">
   <nav class="wrap" aria-label="Primary">
-    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Field Notes</a>
-    <div class="links"><a href="states.html">States</a><a href="index.html#trail">The Trail</a><a href="gallery.html" aria-current="page">Gallery</a><a href="nyc.html">New York City</a></div>
+    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Jackson's Travel Log</a>
+    <div class="links"><a href="index.html">Overview</a><a href="trail.html">The Trail</a><a href="states.html">States Visited</a><a href="nyc.html">New York City</a><a href="gallery.html" aria-current="page">Gallery</a></div>
   </nav>
 </header>
 
@@ -97,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <div class="lb-btns"><button type="button" onclick="step(-1)" aria-label="Previous photo">←</button><button type="button" onclick="closeLb()">Close</button><button type="button" onclick="step(1)" aria-label="Next photo">→</button></div>
 </div>
 
-<footer><div class="wrap"><span class="display" style="font-size:18px">Jackson's Travel Log</span><a href="index.html" style="color:var(--sand);font-weight:800">← Back to the trail</a></div></footer>
+<footer><div class="wrap"><span style="font-family:'Caveat',cursive;font-size:24px;font-weight:600">Not all who wander are lost.</span></div></footer>
 
 <script>
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,7 +114,7 @@ function render(){
   document.getElementById('covers').innerHTML=list.map((t,i)=>{const ph=(t.photos||[])[0];const n=(t.photos||[]).length;
     return `<a class="polaroid" href="#${esc(t.id)}" style="transform:rotate(${TILTS[i%TILTS.length]}deg)"><span class="tape"></span><span class="img">${ph?`<img src="${esc(src(ph))}" alt="" loading="lazy">`:esc(t.place)}</span><span class="cap">${esc(t.title)}</span><span class="meta">${esc(t.when)} · ${n?n+' photo'+(n===1?'':'s'):'photos soon'}</span></a>`;}).join('');
   document.getElementById('albums').innerHTML=list.map(t=>{const ps=t.photos||[];
-    return `<section class="album card" id="${esc(t.id)}"><div class="album-head"><div><h2 class="display">${esc(t.title)}</h2><div class="when">${esc(t.place)} · ${esc(t.when)}</div><p>${esc(t.blurb)}</p></div><a class="btn press" href="index.html?trip=${encodeURIComponent(t.id)}#trail">Read the trip →</a></div>
+    return `<section class="album card" id="${esc(t.id)}"><div class="album-head"><div><h2 class="display">${esc(t.title)}</h2><div class="when">${esc(t.place)} · ${esc(t.when)}</div><p>${esc(t.blurb)}</p></div><a class="btn press" href="trail.html?trip=${encodeURIComponent(t.id)}">Read the trip →</a></div>
     ${ps.length?`<div class="grid">${ps.map((p,i)=>`<button type="button" onclick="openLb('${esc(t.id)}',${i})" aria-label="Open photo: ${esc(cap(p,t))}"><img src="${esc(src(p))}" alt="${esc(cap(p,t))}" loading="lazy"></button>`).join('')}</div>`
       :`<div class="empty"><span class="script">Photos coming soon</span>This album is waiting on its film to develop.</div>`}</section>`;}).join('');
 }

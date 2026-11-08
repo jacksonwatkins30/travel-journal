@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trail · Jackson's Travel Log</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E0A93B' stroke='%233B2A1E' stroke-width='5'/%3E%3Cpath d='M42 22l-6 14-14 6 6-14z' fill='%23B8552F' stroke='%233B2A1E' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800;900&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--sand:#F2E6CF;--paper:#FBF5E8;--ink:#3B2A1E;--muted:#6B5644;--terra:#B8552F;--olive:#5E6B33;--mustard:#E0A93B;--sky:#9CC3BC;--tan:#E9D8B4;--photo:#D9C9A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--terra)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.display{font-family:'Bowlby One',sans-serif;font-weight:400}
+.script{font-family:'Caveat',cursive;font-weight:700;color:var(--terra);font-size:26px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+.press{transition:transform .12s ease,box-shadow .12s ease;cursor:pointer}
+.press:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.press:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.press:focus-visible,.stamp:focus-visible,.stop-btn:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+
+header.top{border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+header.top nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.compass{width:44px;height:44px;border-radius:50%;background:var(--mustard);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.links{display:flex;flex-wrap:wrap;gap:2px;font-weight:800;font-size:15px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:10px}
+.links a:hover{background:var(--tan);color:var(--ink)}
+
+.hero{position:relative;border-bottom:3px solid var(--ink);background:var(--sky);overflow:hidden}
+.hero svg{display:block;width:100%;height:460px}
+.hero-card{position:absolute;top:44px;left:max(24px,calc((100% - 1200px)/2 + 24px));max-width:min(640px,calc(100% - 48px));padding:22px 26px;transform:rotate(-1.5deg);animation:rise .9s ease both}
+.hero-card h1{font-size:clamp(36px,5vw,60px);line-height:1}
+.hero-card p{font-size:16px;font-weight:700;color:var(--muted);margin-top:10px}
+.cloud{animation:drift 38s linear infinite}.cloud2{animation:drift 52s linear -20s infinite}
+.sun-rays{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+.plane{offset-path:path('M-40 300 C 200 120, 420 260, 640 150 S 1000 60, 1260 140');offset-rotate:auto;animation:fly 11s linear infinite}
+.trail-dash{stroke-dasharray:14 12;animation:dash 1.6s linear infinite}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.92);opacity:0}70%{transform:scale(1.02);opacity:1}100%{transform:none}}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding-top:40px;padding-bottom:12px}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-radius:20px}
+.stat .lbl{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat .val{font-size:36px;line-height:1.05}
+.stat .sub{font-family:'Caveat',cursive;font-size:21px;font-weight:600;color:var(--muted)}
+
+section.block{padding-top:60px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(32px,4vw,46px)}
+.hint{font-size:15px;font-weight:700;color:var(--muted)}
+
+.trail{position:relative;height:380px;background:var(--tan);overflow:hidden}
+.trail svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.stop-btn{width:52px;height:52px;border-radius:50%;font-family:'Bowlby One',sans-serif;font-size:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .2s}
+.stop-btn.done{background:var(--olive);color:var(--paper)}
+.stop-btn.next{border-style:dashed}
+.stop-btn.on{width:64px;height:64px;font-size:24px;background:var(--mustard);color:var(--ink);border-style:solid}
+.stop-label{font-size:13px;font-weight:900;white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+.stop.on .stop-label{background:var(--ink);color:var(--paper)}
+.legend{position:absolute;right:16px;top:14px;display:flex;gap:14px;font-size:13px;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 12px;z-index:3}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
+
+.journal{display:flex;flex-wrap:wrap;gap:28px;padding:28px;margin-top:22px;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.polaroid{position:relative;background:#FFFFFF;border:3px solid var(--ink);padding:14px 14px 52px;box-shadow:5px 5px 0 var(--ink)}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(224,169,59,.75);border:2px solid var(--ink);transform:rotate(3deg)}
+.polaroid .img{aspect-ratio:1/1;background:var(--photo);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--muted);text-align:center;padding:12px;overflow:hidden}
+.polaroid .img img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Caveat',cursive;font-size:24px;font-weight:700}
+.j-photo{flex:1 1 280px;min-width:0;display:flex;justify-content:center}
+.j-photo .polaroid{width:100%;max-width:340px;transform:rotate(-2.5deg)}
+.j-body{flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.pill{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid var(--ink)}
+.pill.done{background:var(--olive);color:var(--paper)}.pill.next{background:var(--mustard)}
+.j-body h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.j-body p{font-size:17px;line-height:1.6;font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini div{border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--sand);display:flex;flex-direction:column;gap:2px}
+.mini span{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mini b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:24px}
+.highlights li{list-style:none;font-size:16px;font-weight:700;margin-top:4px}
+.highlights li::before{content:'•';margin-right:8px;color:var(--terra)}
+.album-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:3px solid var(--ink);border-radius:999px;background:var(--terra);color:var(--paper);font-weight:900;font-size:16px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.album-btn:hover{color:var(--paper)}
+
+
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px 24px;padding:8px}
+.photos .polaroid{padding:12px 12px 10px;transition:transform .2s}
+.photos .polaroid:hover{transform:rotate(0) scale(1.03)!important}
+.photos figcaption{margin-top:10px;text-align:center;font-family:'Caveat',cursive;font-size:22px;font-weight:700}
+.photos .tape{width:80px;height:22px;margin-left:-40px;top:-12px;background:rgba(156,195,188,.85)}
+
+footer{border-top:3px solid var(--ink);background:var(--ink);color:var(--sand);padding:26px 0;margin-top:88px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+
+/* states map */
+.map-wrap{position:relative;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.map-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.map-count{display:flex;align-items:baseline;gap:10px}
+.map-count .display{font-size:44px;line-height:1}
+.map-count span:last-child{font-weight:800;color:var(--muted)}
+.map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:800}
+.map-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);margin-right:6px;vertical-align:-2px}
+#usMap{width:100%;height:auto;display:block;overflow:visible}
+#usMap .st{fill:var(--paper);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .2s ease;transform-box:fill-box;transform-origin:center;outline:none}
+#usMap .st:hover,#usMap .st:focus-visible{fill:var(--tan)}
+#usMap .st.on{fill:var(--mustard)}
+#usMap .st.on:hover,#usMap .st.on:focus-visible{fill:#D59A2A}
+#usMap .st.yr{fill:var(--terra)}
+#usMap .st.yr:hover{fill:#A3482A}
+#usMap .st.plan{fill:url(#hatch)}
+#usMap .st.pick{stroke-width:3.5}
+#usMap .st.pop{animation:statePop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes statePop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.map-info{min-height:56px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border:2px dashed var(--ink);border-radius:14px;background:var(--sand);font-weight:700}
+.map-info b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:20px}
+.map-info .tag{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:2px solid var(--ink)}
+.map-info .tag.y{background:var(--mustard)}.map-info .tag.n{background:var(--paper)}
+.map-info button{min-height:40px;padding:0 14px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);font:inherit;font-weight:900;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.edit-on #usMap .st{cursor:copy}
+.local-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 16px;border:3px solid var(--ink);border-radius:14px;background:#FFF3D6;font-weight:700;font-size:14px}
+.local-bar[hidden]{display:none}
+.local-bar .btns{display:flex;gap:8px;flex-wrap:wrap}
+.local-bar button{min-height:40px;padding:0 14px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);font:inherit;font-weight:900;cursor:pointer}
+.years{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 22px}
+.year-btn{min-height:48px;min-width:96px;padding:0 20px;border:3px solid var(--ink);border-radius:14px;font-family:'Bowlby One',sans-serif;font-size:20px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.year-btn.on{background:var(--ink);color:var(--paper)}
+.year-btn small{font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;margin-left:6px;opacity:.75}
+.trail-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2}
+.trail-empty[hidden]{display:none}
+.stat-link{text-decoration:none;color:var(--ink)}
+.stat-link:hover{color:var(--ink)}
+.trail-empty div{background:var(--paper);border:3px dashed var(--ink);border-radius:18px;padding:18px 22px;font-weight:800;max-width:420px}
+@media(max-width:640px){
+  .map-wrap{padding:14px 10px 12px}.map-count .display{font-size:34px}.year-btn{min-width:80px;font-size:17px}
+  .hero svg{height:380px}.hero-card{top:24px;padding:18px 20px}
+  header.top{position:static}.links a{padding:8px 10px}
+  .trail{height:420px}.stop-label{display:none}.stop.on .stop-label{display:block;font-size:12px;padding:2px 8px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .stop.on:first-child .stop-label{transform:translateX(30%)}.stop.on:last-child .stop-label{transform:translateX(-30%)}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.photos figcaption{font-size:18px}
+  .legend{left:12px;right:auto;top:10px;font-size:12px}
+  .journal{padding:20px}.mini b{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap" aria-label="Primary">
+    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Jackson's Travel Log</a>
+    <div class="links"><a href="index.html">Overview</a><a href="trail.html" aria-current="page">The Trail</a><a href="states.html">States Visited</a><a href="nyc.html">New York City</a><a href="gallery.html">Gallery</a></div>
+  </nav>
+</header>
+
+<main>
+
+
+
+<section class="wrap block" id="trail" style="padding-top:48px">
+  <div class="sec-head"><div><span class="script">Follow the dotted line</span><h1 class="display" style="font-size:clamp(40px,6vw,64px);line-height:1">The Trail</h1></div><span class="hint">Pick a year, then tap a stop</span></div>
+  <div class="years" role="group" aria-label="Trips by year" id="yearToggles"></div>
+  <div class="trail card">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#D4BF95" stroke-width="2"><path d="M0 90C120 70 220 110 340 80S600 60 720 100 900 70 1000 90"/><path d="M0 300C140 280 260 320 400 290S640 270 780 310 920 290 1000 300"/><path d="M0 200C160 180 280 220 420 190S700 170 840 210 950 190 1000 200"/></g>
+      <path id="trailPath" class="trail-dash" d="M70 270C150 170 190 120 250 133S370 280 420 258 520 100 580 114 690 250 750 236 860 104 930 106" fill="none" stroke="#B8552F" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="legend" aria-hidden="true"><span><i style="background:#5E6B33"></i>Been there</span><span><i style="background:#FBF5E8;border-style:dashed"></i>Coming up</span></div>
+    <div id="stops"></div>
+    <div class="trail-empty" id="trailEmpty" hidden><div id="trailEmptyMsg"></div></div>
+  </div>
+  <div class="journal card" id="journal" aria-live="polite"></div>
+</section>
+
+
+
+</main>
+
+<footer><div class="wrap"><span style="font-family:'Caveat',cursive;font-size:24px;font-weight:600">Not all who wander are lost.</span></div></footer>
+
+<script>
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO = (()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
+const INKS=['#B8552F','#5E6B33','#2F6F73','#8A4B2A','#6B5A2A','#7A3E5A'], TILTS=[-6,4,-3,7,-5,3], PTILTS=[-3,2,-1.5,3,-2.5,1.5];
+let TRIPS=[], BUCKET=[], sel=null, filter='all', US=null, BASE_VISITED=[], selYear=new Date().getFullYear(), editMode=false, pickedState=null;
+
+const isDone = t => t.end ? t.end < todayISO : (t.start ? t.start < todayISO : !!t.done);
+const sortKey = t => t.start || t.sort || (t.year? t.year+'-00-00' : '0000');
+const tripYear = t => +(t.year || (t.start||t.sort||'').slice(0,4)) || null;
+const yearTrips = () => TRIPS.filter(t=>tripYear(t)===selYear);
+
+function renderStats(){
+  const yr = new Date().getFullYear();
+  const thisYear = TRIPS.filter(t=>isDone(t) && (sortKey(t).startsWith(String(yr)) || (!t.start && !t.sort && t.done)));
+  const nights = TRIPS.filter(isDone).map(t=>t.nights).filter(n=>typeof n==='number');
+  const next = TRIPS.filter(t=>!isDone(t)).sort((a,b)=>sortKey(a)<sortKey(b)?-1:1)[0];
+  let nextSub='';
+  if(next){ if(next.start){const days=Math.ceil((new Date(next.start+'T00:00:00')-new Date())/86400000);nextSub=days>1?'in '+days+' days':days===1?'tomorrow':'on the road now';} else nextSub=next.when; }
+  const cards=[['Trips this year',thisYear.length,'and counting'],['States visited',visitedCount(),'see the 3D map →'],['Nights away',nights.length?nights.reduce((a,b)=>a+b,0):'—','not in my own bed'],['Next up',next?next.place.replace(/^\[|\]$/g,'').split(',')[0]:'—',nextSub]];
+  document.getElementById('stats').innerHTML = cards.map((c,i)=>{const link=c[0]==='States visited';const tag=link?'a':'div';return `<${tag} class="card stat${link?' stat-link press':''}"${link?' href="states.html" aria-label="States visited: '+esc(c[1])+'. Open the 3D map"':''} style="transform:rotate(${[-1,1,-.5,1.2][i]}deg)"><span class="lbl">${c[0]}</span><span class="val display">${esc(c[1])}</span><span class="sub">${esc(c[2])}</span></${tag}>`;}).join('');
+}
+
+function renderTrail(){
+  const list=yearTrips(); const path=document.getElementById('trailPath'), len=path.getTotalLength(), n=list.length;
+  const empty=document.getElementById('trailEmpty'), jEl=document.getElementById('journal');
+  empty.hidden = n>0; jEl.hidden = n===0;
+  if(!n) document.getElementById('trailEmptyMsg').textContent = 'No trips logged for '+selYear+' yet. Details to follow!';
+  if(n && !list.some(t=>t.id===sel)){ const nx=list.find(t=>!isDone(t)); sel=(nx||list[list.length-1]).id; }
+  document.getElementById('stops').innerHTML = list.map((t,i)=>{
+    const p=path.getPointAtLength(n>1? len*(0.02+0.96*i/(n-1)) : len/2);
+    const on=t.id===sel, done=isDone(t);
+    return `<div class="stop${on?' on':''}" style="left:${p.x/10}%;top:${p.y/3.8}%"><button type="button" class="stop-btn ${on?'on':done?'done':'next'}" aria-pressed="${on}" aria-label="Stop ${i+1}: ${esc(t.title)}" onclick="pick('${t.id}')">${i+1}</button><span class="stop-label">${esc(t.title)}</span></div>`;
+  }).join('');
+  const t=list.find(x=>x.id===sel); if(!t) return;
+  const done=isDone(t), photo=(t.photos||[])[0];
+  const j=document.getElementById('journal');
+  j.innerHTML = `<div class="j-photo"><div class="polaroid"><span class="tape"></span><div class="img">${photo?`<img src="${esc(photo.src||photo)}" alt="${esc(photo.caption||t.title)}">`:'[Trip photo]'}</div><span class="cap">${esc(t.place)}</span></div></div>
+  <div class="j-body">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="pill ${done?'done':'next'}">${done?'Been there':'Coming up'}</span><span style="font-size:15px;font-weight:800;color:var(--muted)">${esc(t.when)}</span></div>
+    <h3 class="display">${esc(t.title)}</h3>
+    <p>${esc(t.blurb)}</p>
+    <div class="mini"><div><span>Nights</span><b>${t.nights!=null?esc(t.nights):'—'}</b></div><div><span>Miles away</span><b>${t.miles!=null?esc(t.miles):'—'}</b></div><div><span>Runs logged</span><b>${t.runs!=null?esc(t.runs):'—'}</b></div></div>
+    ${(t.highlights&&t.highlights.length)?`<div><span class="script" style="font-size:24px">Highlights</span><ul class="highlights">${t.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`:''}
+    ${done?`<div><a class="album-btn press" href="gallery.html#${encodeURIComponent(t.id)}">See the full photo album →</a></div>`:''}
+  </div>`;
+  j.style.animation='none'; j.offsetHeight; j.style.animation='';
+}
+
+
+function renderPhotos(){
+  let photos=[]; TRIPS.forEach(t=>(t.photos||[]).forEach(p=>photos.push({src:p.src||p,caption:p.caption||t.title})));
+  while(photos.length<6) photos.push(null);
+  document.getElementById('photos').innerHTML = photos.slice(0,Math.max(6,photos.length)).map((p,i)=>`<figure class="polaroid" style="transform:rotate(${PTILTS[i%PTILTS.length]}deg)"><span class="tape"></span><div class="img">${p?`<img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy">`:'[Photo]'}</div><figcaption>${p?esc(p.caption):'[Caption]'}</figcaption></figure>`).join('');
+}
+
+function pick(id,scroll){const t=TRIPS.find(x=>x.id===id); if(t&&tripYear(t)&&tripYear(t)!==selYear){selYear=tripYear(t);renderYears();renderMap();} sel=id;renderTrail();if(scroll)document.getElementById('trail').scrollIntoView();}
+
+
+// ----- states map -----
+const STATE_NAMES = {};
+function localStates(){return null;}
+function visitedSet(){return new Set(BASE_VISITED);}
+function visitedCount(){return [...visitedSet()].filter(s=>s!=='DC').length;}
+function renderMap(){
+  if(!US||!document.getElementById('stateLayer')) return;
+  const v=visitedSet();
+  const yr=new Set(yearTrips().flatMap(t=>t.states||[]));
+  const upcoming=new Set(TRIPS.filter(t=>!isDone(t)).flatMap(t=>t.states||[]));
+  const layer=document.getElementById('stateLayer');
+  if(!layer.childElementCount){
+    layer.innerHTML=US.states.map(s=>{STATE_NAMES[s.id]=s.name;return `<path class="st" id="st-${s.id}" d="${s.d}" tabindex="0" role="button" data-id="${s.id}"><title>${esc(s.name)}</title></path>`;}).join('');
+    layer.addEventListener('click',e=>{const el=e.target.closest('.st'); if(el) stateClick(el.dataset.id);});
+    layer.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('st')){e.preventDefault();stateClick(e.target.dataset.id);}});
+  }
+  layer.querySelectorAll('.st').forEach(el=>{
+    const id=el.dataset.id, on=v.has(id);
+    el.classList.toggle('on',on);
+    el.classList.toggle('yr',on&&yr.has(id));
+    el.classList.toggle('plan',!on&&upcoming.has(id));
+    el.classList.toggle('pick',id===pickedState);
+    el.setAttribute('aria-pressed',on);
+    el.setAttribute('aria-label',STATE_NAMES[id]+(on?', visited':', not visited yet'));
+  });
+  const c=visitedCount(); document.getElementById('stateCount').textContent=c;
+  document.getElementById('legendYear').textContent=selYear;
+  const statVals=document.querySelectorAll('#stats .stat'); statVals.forEach(card=>{if(card.querySelector('.lbl').textContent==='States visited')card.querySelector('.val').textContent=c;});
+  const local=localStates(); const bar=document.getElementById('localBar');
+  if(local){
+    const add=local.filter(s=>!BASE_VISITED.includes(s)).length, rem=BASE_VISITED.filter(s=>!local.includes(s)).length;
+    bar.hidden=!(add||rem);
+    document.getElementById('localMsg').textContent=`Your map changes (${add} added${rem?', '+rem+' removed':''}) are saved on this device only. Send me your list and I'll make them permanent for everyone.`;
+  } else bar.hidden=true;
+}
+function stateClick(id){
+  pickedState=id;
+  if(editMode){
+    const v=visitedSet(); v.has(id)?v.delete(id):v.add(id);
+    const arr=[...v].sort(); const same=arr.length===BASE_VISITED.length&&arr.every((s,i)=>s===[...BASE_VISITED].sort()[i]);
+    try{ same?localStorage.removeItem('fieldnotes-states'):localStorage.setItem('fieldnotes-states',JSON.stringify(arr)); }catch(e){}
+    renderStats(); renderMap();
+    const el=document.getElementById('st-'+id); if(el&&v.has(id)){el.classList.remove('pop');void el.getBoundingClientRect();el.classList.add('pop');}
+  } else renderMap();
+  showStateInfo(id);
+}
+function showStateInfo(id){
+  const on=visitedSet().has(id), trips=TRIPS.filter(t=>(t.states||[]).includes(id));
+  let h=`<b>${esc(STATE_NAMES[id])}</b><span class="tag ${on?'y':'n'}">${on?'Been there':'Not yet'}</span>`;
+  h+= trips.length ? trips.map(t=>`<button type="button" onclick="pick('${t.id}',true)">${esc(t.title)} · ${tripYear(t)||''}</button>`).join('') : `<span style="color:var(--muted)">${editMode?(on?'Lit up! Tap again to turn off.':'Tap again to light it up.'):'No trips logged here yet.'}</span>`;
+  document.getElementById('mapInfo').innerHTML=h;
+}
+function toggleEdit(){
+  editMode=!editMode;
+  const b=document.getElementById('editBtn'); b.classList.toggle('on',editMode); b.setAttribute('aria-pressed',editMode); b.textContent=editMode?'Done editing':'Edit map';
+  document.getElementById('mapWrap').classList.toggle('edit-on',editMode);
+  document.getElementById('mapInfo').textContent=editMode?'Tap states to light up where you\'ve been.':'Tap a state to see trips there.';
+}
+function copyStates(){
+  const list=[...visitedSet()].sort().join(', ');
+  const done=()=>{document.getElementById('localMsg').textContent='Copied: '+list+'. Paste it to Claude to make it permanent.';};
+  if(navigator.clipboard) navigator.clipboard.writeText(list).then(done,()=>{document.getElementById('localMsg').textContent=list;}); else document.getElementById('localMsg').textContent=list;
+}
+function resetStates(){try{localStorage.removeItem('fieldnotes-states');}catch(e){} renderStats(); renderMap(); if(pickedState) showStateInfo(pickedState);}
+
+// ----- year toggles -----
+function renderYears(){
+  const yrs=[...new Set([2024,2025,2026,...TRIPS.map(tripYear).filter(Boolean)])].sort();
+  document.getElementById('yearToggles').innerHTML=yrs.map(y=>{const n=TRIPS.filter(t=>tripYear(t)===y).length;return `<button type="button" class="year-btn press${y===selYear?' on':''}" aria-pressed="${y===selYear}" onclick="setYear(${y})">${y}<small>${n} trip${n===1?'':'s'}</small></button>`;}).join('');
+}
+function setYear(y){selYear=y;renderYears();renderTrail();renderMap();}
+
+Promise.all(['data/trips.json','data/us-states.json','data/visited.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()))).then(([t,us,vis])=>{
+  TRIPS=t.sort((a,b)=>sortKey(a)<sortKey(b)?-1:1); US=us; BASE_VISITED=(vis&&vis.visited)||[];
+  const next=TRIPS.find(x=>!isDone(x)); sel=(next||TRIPS[TRIPS.length-1]||{}).id;
+  const want=new URLSearchParams(location.search).get('trip'); const wt=want&&TRIPS.find(x=>x.id===want); if(wt){sel=wt.id; if(tripYear(wt)) selYear=tripYear(wt);}
+  [renderStats,renderYears,renderMap,renderTrail,renderPhotos].forEach(fn=>{try{fn();}catch(e){console.error(e);}});
+});
+</script>
+</body>
+</html>

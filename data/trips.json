@@ -263,14 +263,29 @@
     "id": "thanksgiving-nc",
     "title": "Thanksgiving",
     "place": "North Carolina",
-    "when": "Nov 20 – 29, 2026",
+    "when": "Nov 20 – 26, 2026",
     "start": "2026-11-20",
-    "end": "2026-11-29",
-    "nights": 9,
+    "end": "2026-11-26",
+    "nights": 6,
     "states": [
       "NC"
     ],
     "blurb": "Home to North Carolina for Thanksgiving.",
+    "highlights": [],
+    "photos": []
+  },
+  {
+    "id": "unc-wvu-charlotte",
+    "title": "UNC vs. West Virginia",
+    "place": "Charlotte, NC",
+    "when": "Nov 27 – 29, 2026",
+    "start": "2026-11-27",
+    "end": "2026-11-29",
+    "nights": 2,
+    "states": [
+      "NC"
+    ],
+    "blurb": "Down to Charlotte to watch the Tar Heels take on West Virginia.",
     "highlights": [],
     "photos": []
   },

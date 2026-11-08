@@ -86,8 +86,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <body>
 <header class="top">
   <nav class="wrap" aria-label="Primary">
-    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Field Notes</a>
-    <div class="links"><a href="states.html">States</a><a href="index.html#trail">The Trail</a><a href="gallery.html">Gallery</a><a href="nyc.html" aria-current="page">New York City</a></div>
+    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Jackson's Travel Log</a>
+    <div class="links"><a href="index.html">Overview</a><a href="trail.html">The Trail</a><a href="states.html">States Visited</a><a href="nyc.html" aria-current="page">New York City</a><a href="gallery.html">Gallery</a></div>
   </nav>
 </header>
 
@@ -130,7 +130,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <div class="lb-btns"><button type="button" onclick="step(-1)" aria-label="Previous photo">←</button><button type="button" onclick="closeLb()">Close</button><button type="button" onclick="step(1)" aria-label="Next photo">→</button></div>
 </div>
 
-<footer><div class="wrap"><span class="display" style="font-size:18px">Jackson's Travel Log</span><span style="font-family:'Caveat',cursive;font-size:22px;font-weight:600">If you can make it here, you can make it in Dallas.</span></div></footer>
+<footer><div class="wrap"><span style="font-family:'Caveat',cursive;font-size:24px;font-weight:600">Not all who wander are lost.</span></div></footer>
 
 <script>
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

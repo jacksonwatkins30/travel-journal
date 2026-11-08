@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>States · Field Notes</title>
+<title>States Visited · Jackson's Travel Log</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E0A93B' stroke='%233B2A1E' stroke-width='5'/%3E%3Cpath d='M42 22l-6 14-14 6 6-14z' fill='%23B8552F' stroke='%233B2A1E' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800;900&family=Caveat:wght@600;700&display=swap">
@@ -68,8 +68,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <body>
 <header class="top">
   <nav class="wrap" aria-label="Primary">
-    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Field Notes</a>
-    <div class="links"><a href="states.html" aria-current="page">States</a><a href="index.html#trail">The Trail</a><a href="gallery.html">Gallery</a><a href="nyc.html">New York City</a></div>
+    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Jackson's Travel Log</a>
+    <div class="links"><a href="index.html">Overview</a><a href="trail.html">The Trail</a><a href="states.html" aria-current="page">States Visited</a><a href="nyc.html">New York City</a><a href="gallery.html">Gallery</a></div>
   </nav>
 </header>
 
@@ -96,7 +96,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
 </main>
 
-<footer><div class="wrap"><span class="display" style="font-size:18px">Field Notes</span><span>State boundaries: US Census Bureau</span></div></footer>
+<footer><div class="wrap"><span style="font-family:'Caveat',cursive;font-size:24px;font-weight:600">Not all who wander are lost.</span></div></footer>
 
 <script>
 // shared state + 2D fallback (plain script so it works even without WebGL)
@@ -130,7 +130,7 @@ function refreshUI(){
 // tap a state: show a pinned tooltip
 function selectState(id,x,y){
   const on=visitedSet().has(id), trips=FN.TRIPS.filter(t=>(t.states||[]).includes(id));
-  const links=trips.map(t=>`<a href="index.html?trip=${encodeURIComponent(t.id)}#trail">${esc(t.title)} · ${tripYear(t)}</a>`).join('');
+  const links=trips.map(t=>`<a href="trail.html?trip=${encodeURIComponent(t.id)}">${esc(t.title)} · ${tripYear(t)}</a>`).join('');
   showTip(`<small>${on?'Been there':'Not yet'}</small>${esc(FN.names[id])}${links}`,x,y,true);
 }
 function selectCity(i,x,y){

@@ -48,7 +48,8 @@ header.top nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:sp
 @keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.92);opacity:0}70%{transform:scale(1.02);opacity:1}100%{transform:none}}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding-top:40px;padding-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;padding-top:44px;padding-bottom:12px}
+.stat .val{overflow-wrap:anywhere}
 .stat{padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-radius:20px}
 .stat .lbl{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stat .val{font-size:36px;line-height:1.05}
@@ -157,8 +158,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <body>
 <header class="top">
   <nav class="wrap" aria-label="Primary">
-    <a href="#top" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Field Notes</a>
-    <div class="links"><a href="states.html">States</a><a href="index.html#trail">The Trail</a><a href="gallery.html">Gallery</a><a href="nyc.html">New York City</a></div>
+    <a href="index.html" class="brand display"><span class="compass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Jackson's Travel Log</a>
+    <div class="links"><a href="index.html" aria-current="page">Overview</a><a href="trail.html">The Trail</a><a href="states.html">States Visited</a><a href="nyc.html">New York City</a><a href="gallery.html">Gallery</a></div>
   </nav>
 </header>
 
@@ -179,39 +180,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     <g class="bob" stroke="#3B2A1E" stroke-width="3.5" stroke-linejoin="round"><path d="M760 406L806 346 852 406z" fill="#E0A93B"/><path d="M806 346L790 406H822z" fill="#B8552F"/></g>
   </svg>
   <div class="hero-card card">
-    <span class="script">Field Notes · <span id="yearSpan">2026–27</span></span>
+    <span class="script">Field Notes</span>
     <h1 class="display">Jackson's Travel Log</h1>
-    <p>Mountains, cities, races, and the road to Dallas.</p>
   </div>
 </section>
 
 <div class="wrap stats" id="stats"></div>
 
 
-<section class="wrap block" id="trail">
-  <div class="sec-head"><div><span class="script">Follow the dotted line</span><h2 class="display">The Trail</h2></div><span class="hint">Pick a year, then tap a stop</span></div>
-  <div class="years" role="group" aria-label="Trips by year" id="yearToggles"></div>
-  <div class="trail card">
-    <svg viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#D4BF95" stroke-width="2"><path d="M0 90C120 70 220 110 340 80S600 60 720 100 900 70 1000 90"/><path d="M0 300C140 280 260 320 400 290S640 270 780 310 920 290 1000 300"/><path d="M0 200C160 180 280 220 420 190S700 170 840 210 950 190 1000 200"/></g>
-      <path id="trailPath" class="trail-dash" d="M70 270C150 170 190 120 250 133S370 280 420 258 520 100 580 114 690 250 750 236 860 104 930 106" fill="none" stroke="#B8552F" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <div class="legend" aria-hidden="true"><span><i style="background:#5E6B33"></i>Been there</span><span><i style="background:#FBF5E8;border-style:dashed"></i>Coming up</span></div>
-    <div id="stops"></div>
-    <div class="trail-empty" id="trailEmpty" hidden><div id="trailEmptyMsg"></div></div>
-  </div>
-  <div class="journal card" id="journal" aria-live="polite"></div>
-</section>
 
 
-<section class="wrap block" id="snapshots">
-  <div class="sec-head"><div><span class="script">Taped to the fridge</span><h2 class="display">Snapshots</h2></div><a class="album-btn press" href="gallery.html">Open the gallery →</a></div>
-  <div class="photos" id="photos"></div>
-</section>
 
 </main>
 
-<footer><div class="wrap"><span class="display" style="font-size:18px">Field Notes</span><span style="font-family:'Caveat',cursive;font-size:22px;font-weight:600">Not all who wander are lost. Some are just training for Napa.</span></div></footer>
+<footer><div class="wrap"><span style="font-family:'Caveat',cursive;font-size:24px;font-weight:600">Not all who wander are lost.</span></div></footer>
 
 <script>
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -225,14 +207,16 @@ const tripYear = t => +(t.year || (t.start||t.sort||'').slice(0,4)) || null;
 const yearTrips = () => TRIPS.filter(t=>tripYear(t)===selYear);
 
 function renderStats(){
-  const yr = new Date().getFullYear();
-  const thisYear = TRIPS.filter(t=>isDone(t) && (sortKey(t).startsWith(String(yr)) || (!t.start && !t.sort && t.done)));
-  const nights = TRIPS.filter(isDone).map(t=>t.nights).filter(n=>typeof n==='number');
-  const next = TRIPS.filter(t=>!isDone(t)).sort((a,b)=>sortKey(a)<sortKey(b)?-1:1)[0];
+    const next = TRIPS.filter(t=>!isDone(t)).sort((a,b)=>sortKey(a)<sortKey(b)?-1:1)[0];
   let nextSub='';
   if(next){ if(next.start){const days=Math.ceil((new Date(next.start+'T00:00:00')-new Date())/86400000);nextSub=days>1?'in '+days+' days':days===1?'tomorrow':'on the road now';} else nextSub=next.when; }
-  const cards=[['Trips this year',thisYear.length,'and counting'],['States visited',visitedCount(),'see the 3D map →'],['Nights away',nights.length?nights.reduce((a,b)=>a+b,0):'—','not in my own bed'],['Next up',next?next.place.replace(/^\[|\]$/g,'').split(',')[0]:'—',nextSub]];
-  document.getElementById('stats').innerHTML = cards.map((c,i)=>{const link=c[0]==='States visited';const tag=link?'a':'div';return `<${tag} class="card stat${link?' stat-link press':''}"${link?' href="states.html" aria-label="States visited: '+esc(c[1])+'. Open the 3D map"':''} style="transform:rotate(${[-1,1,-.5,1.2][i]}deg)"><span class="lbl">${c[0]}</span><span class="val display">${esc(c[1])}</span><span class="sub">${esc(c[2])}</span></${tag}>`;}).join('');
+  const logged = TRIPS.filter(isDone).length;
+  const cards=[
+    ['Trips Logged',logged,'follow the trail →','trail.html'],
+    ['States Visited All-Time',visitedCount(),'see the 3D map →','states.html'],
+    ['Currently Living In…','New York, NY','the NYC log →','nyc.html'],
+    ['Next Up',next?next.place.replace(/^\[|\]$/g,'').split(',')[0]:'—',nextSub,next?'trail.html?trip='+encodeURIComponent(next.id):'trail.html']];
+  document.getElementById('stats').innerHTML = cards.map((c,i)=>`<a class="card stat stat-link press" href="${c[3]}" style="transform:rotate(${[-1,1,-.5,1.2][i]}deg)"><span class="lbl">${c[0]}</span><span class="val display">${esc(c[1])}</span><span class="sub">${esc(c[2])}</span></a>`).join('');
 }
 
 function renderTrail(){
@@ -298,7 +282,7 @@ function renderMap(){
   });
   const c=visitedCount(); document.getElementById('stateCount').textContent=c;
   document.getElementById('legendYear').textContent=selYear;
-  const statVals=document.querySelectorAll('#stats .stat'); statVals.forEach(card=>{if(card.querySelector('.lbl').textContent==='States visited')card.querySelector('.val').textContent=c;});
+  const statVals=document.querySelectorAll('#stats .stat'); statVals.forEach(card=>{if(card.querySelector('.lbl').textContent==='States Visited All-Time')card.querySelector('.val').textContent=c;});
   const local=localStates(); const bar=document.getElementById('localBar');
   if(local){
     const add=local.filter(s=>!BASE_VISITED.includes(s)).length, rem=BASE_VISITED.filter(s=>!local.includes(s)).length;
