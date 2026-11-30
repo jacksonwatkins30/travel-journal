@@ -26,3 +26,6 @@ Edit `data/trips.json`. Each trip:
 
 ## New York City
 `nyc.html` showcases things done in NYC, from `data/nyc.json`. Each entry: `id`, `title`, `when` (text shown), `date` (`YYYY-MM-DD`, for sorting), `where`, `category` (Sports, Eats & Drinks, Runs, Culture, Nights Out, Only in NYC), `blurb`, optional `highlights` and `photos` (put images in `photos/nyc/`).
+
+## Style (Blue Hour)
+Shared look lives in `assets/blue-hour.css` (colors, Bebas Neue + Manrope type, nav, banners, stat cards, widescreen trip cards, buttons, footer); every page links it and keeps only its own page styles inline. `assets/scenes.js` draws a twilight stand-in scene (mountain, lake, coast, tropic, city or home, picked from the trip's title/place) for any trip without a photo; real photos replace it automatically.
