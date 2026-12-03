@@ -54,5 +54,6 @@
  {"name": "Darien", "st": "CT", "lat": 41.0787, "lon": -73.4693},
  {"name": "Orleans", "st": "MA", "lat": 41.7898, "lon": -69.9897},
  {"name": "Wrightsville Beach", "st": "NC", "lat": 34.2085, "lon": -77.7964},
- {"name": "Annapolis", "st": "MD", "lat": 38.9784, "lon": -76.4922}
+ {"name": "Annapolis", "st": "MD", "lat": 38.9784, "lon": -76.4922},
+ {"name": "Elmo (Flathead Lake)", "st": "MT", "lat": 47.8316, "lon": -114.3487}
 ]
