@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Jackson's Travel Log app icon: a Blue Hour road trip under the evening star -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121E38"/>
+      <stop offset=".26" stop-color="#2A4166"/>
+      <stop offset=".40" stop-color="#5E7E9A"/>
+      <stop offset=".47" stop-color="#C9B9B4"/>
+      <stop offset=".54" stop-color="#F3C49C"/>
+      <stop offset=".62" stop-color="#F08F64"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 560) scale(560 200)">
+      <stop offset="0" stop-color="#F6B98C" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#F6B98C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="star" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(712 250) scale(70)">
+      <stop offset="0" stop-color="#FFF3E2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFF3E2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123F48"/>
+      <stop offset="1" stop-color="#061C22"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4E6E"/>
+      <stop offset="1" stop-color="#16223A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#FFFFFF">
+    <circle cx="164" cy="150" r="4" opacity=".9"/>
+    <circle cx="282" cy="96" r="2.5" opacity=".7"/>
+    <circle cx="390" cy="198" r="3" opacity=".8"/>
+    <circle cx="520" cy="120" r="2.5" opacity=".6"/>
+    <circle cx="866" cy="132" r="3.5" opacity=".85"/>
+    <circle cx="930" cy="262" r="2.5" opacity=".6"/>
+    <circle cx="104" cy="300" r="2.5" opacity=".6"/>
+    <circle cx="248" cy="352" r="2" opacity=".5"/>
+    <circle cx="600" cy="300" r="2" opacity=".5"/>
+    <circle cx="820" cy="370" r="2" opacity=".45"/>
+  </g>
+
+  <!-- evening star -->
+  <circle cx="712" cy="250" r="70" fill="url(#star)"/>
+  <path d="M712 214 L720 242 L748 250 L720 258 L712 286 L704 258 L676 250 L704 242 Z" fill="#FFF3E2"/>
+
+  <!-- far ridge -->
+  <path d="M0 640 L0 560 L96 500 L170 540 L262 450 L360 530 L430 494 L512 560 L590 470 L668 520 L760 420 L846 510 L930 470 L1024 540 L1024 640 Z" fill="#4C6E8C"/>
+  <!-- snow caps -->
+  <path d="M262 450 L232 478 L250 474 L262 486 L276 472 L292 478 Z M760 420 L726 452 L746 446 L760 460 L776 446 L798 452 Z" fill="#E9EEF0" opacity=".9"/>
+  <!-- near ridge -->
+  <path d="M0 700 L0 610 L120 560 L232 616 L330 572 L430 626 L512 640 L600 620 L720 560 L840 612 L940 580 L1024 620 L1024 700 Z" fill="#2E4A6A"/>
+
+  <!-- ground -->
+  <rect y="652" width="1024" height="372" fill="url(#ground)"/>
+  <path d="M0 652 L1024 652 L1024 668 C 800 660, 640 664, 512 664 C 380 664, 220 660, 0 670 Z" fill="#2F7D86" opacity=".55"/>
+
+  <!-- pines -->
+  <g fill="#061C22">
+    <path d="M86 760 L120 650 L154 760 Z M70 820 L120 700 L170 820 Z"/>
+    <path d="M178 740 L202 668 L226 740 Z M166 790 L202 700 L238 790 Z"/>
+    <path d="M880 770 L916 640 L952 770 Z M862 840 L916 700 L970 840 Z"/>
+    <path d="M808 730 L830 670 L852 730 Z"/>
+  </g>
+  <g fill="#061C22">
+    <rect x="114" y="815" width="12" height="40"/>
+    <rect x="910" y="835" width="12" height="40"/>
+  </g>
+
+  <!-- winding road to the horizon -->
+  <path d="M206 1024 C 360 900, 640 840, 560 744 C 520 700, 500 676, 506 656 L 518 656 C 522 676, 560 700, 620 744 C 760 846, 560 920, 846 1024 Z" fill="url(#road)"/>
+  <!-- road edge lines -->
+  <path d="M206 1024 C 360 900, 640 840, 560 744 C 520 700, 500 676, 506 656" fill="none" stroke="#A9BFC4" stroke-width="5" opacity=".55"/>
+  <path d="M846 1024 C 560 920, 760 846, 620 744 C 560 700, 522 676, 518 656" fill="none" stroke="#A9BFC4" stroke-width="5" opacity=".55"/>
+  <!-- center dashes -->
+  <path d="M526 1024 C 520 930, 680 850, 590 744 C 545 700, 512 678, 512 658" fill="none" stroke="#F0CFAE" stroke-width="10" stroke-linecap="round" stroke-dasharray="34 30"/>
+
+  <!-- taillights heading off into the evening -->
+  <g>
+    <ellipse cx="642" cy="806" rx="30" ry="20" fill="#FF7A52" opacity=".28"/>
+    <rect x="622" y="797" width="40" height="14" rx="5" fill="#0A1426"/>
+    <circle cx="627" cy="803" r="6.5" fill="#FF8A5E"/>
+    <circle cx="657" cy="803" r="6.5" fill="#FF8A5E"/>
+  </g>
+</svg>

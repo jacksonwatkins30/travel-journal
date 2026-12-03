@@ -29,3 +29,6 @@ Edit `data/trips.json`. Each trip:
 
 ## Style (Blue Hour)
 Shared look lives in `assets/blue-hour.css` (colors, Bebas Neue + Manrope type, nav, banners, stat cards, widescreen trip cards, buttons, footer); every page links it and keeps only its own page styles inline. `assets/scenes.js` draws a twilight stand-in scene (mountain, lake, coast, tropic, city or home, picked from the trip's title/place) for any trip without a photo; real photos replace it automatically.
+
+## Home-screen app icon
+`assets/icon.svg` is the app tile (Blue Hour road trip: winding road, taillights, snowcapped ridge, evening star). PNGs are rendered from it: `apple-touch-icon.png` (180, iPhone), `assets/icon-192.png` and `assets/icon-512.png` (Android, via `manifest.webmanifest`). After editing the SVG, re-render with `rsvg-convert -w <size> -h <size>`. Every page's `<head>` links the icon, touch icon and manifest; home-screen name is "Travel Log".
